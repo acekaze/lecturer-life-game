@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>강사의 삶</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="ui.mjs"></script>
+</head>
+<body>
+  <main class="notebook">
+    <header class="mast">
+      <span data-ga-copy="subtitle"><i class="spine" aria-hidden="true"></i> 프리랜서 강사 도전기</span>
+      <span id="chapter">1장 · 첫 강의 기획</span>
+    </header>
+    <div class="titlebar">
+      <div>
+        <h1 data-ga-copy="title">강사의 삶</h1>
+        <p id="subtitle">내 분야로 첫 기업강의까지</p>
+      </div>
+      <dl class="meters" aria-label="이번 판 상태">
+        <div><dt>진행</dt><dd id="week">1주 차</dd></div>
+        <div><dt>이번 주 시간</dt><dd><output id="hours">12</output><small>시간</small></dd></div>
+        <div><dt>생활비 통장</dt><dd><output id="cash">60</output><small>만원</small></dd></div>
+        <div><dt>강의 후기</dt><dd><output id="reviews">0</output><small>건</small></dd></div>
+      </dl>
+    </div>
+    <section class="ability-strip" id="abilities" aria-label="강사 능력치" hidden>
+      <div><label for="skill-teaching">강의력 <output id="value-teaching">43</output></label><meter id="skill-teaching" min="0" max="100" value="43"></meter></div>
+      <div><label for="skill-response">담당자 응대 <output id="value-response">25</output></label><meter id="skill-response" min="0" max="100" value="25"></meter></div>
+      <div><label for="skill-sales">영업 <output id="value-sales">20</output></label><meter id="skill-sales" min="0" max="100" value="20"></meter></div>
+    </section>
+    <dl class="career-metrics" id="career-metrics" aria-label="채널과 문의" hidden>
+      <div><dt>유튜브 구독자</dt><dd><output id="subs">0</output>명</dd></div>
+      <div><dt>SNS 팔로워</dt><dd><output id="followers">0</output>명</dd></div>
+      <div><dt>담당자 노출</dt><dd><output id="exposures">0</output>회</dd></div>
+      <div><dt>대응할 문의</dt><dd><output id="inquiries">0</output>건</dd></div>
+    </dl>
+    <section class="standing-strip" id="standing" aria-label="명성과 강사료" hidden>
+      <div><strong id="rank">신인 강사</strong><span id="rank-fee">새 의뢰 기본료 55~70만 원</span></div>
+      <div><label for="fame-meter" id="rank-progress">명성 0점</label><meter id="fame-meter" min="0" max="8" value="0"></meter></div>
+    </section>
+
+    <div class="layout">
+      <section class="workspace" aria-labelledby="location">
+        <header class="room-bar"><strong id="location">작업실</strong><span id="room-time">첫 강의를 준비하는 저녁</span></header>
+        <div class="scene" data-ga-world data-ga-art-stage>
+          <canvas id="room" role="img" aria-label="비 오는 저녁, 첫 강의를 준비하는 픽셀아트 작업실"></canvas>
+          <span class="window-rain" aria-hidden="true"></span>
+          <nav id="lanes" aria-label="작업실에서 할 일" hidden>
+            <button type="button" class="plate teach" data-lane="teach" aria-pressed="true"><i aria-hidden="true">◫</i> 강의와 연습</button>
+            <button type="button" class="plate publish" data-lane="publish" aria-pressed="false"><i aria-hidden="true">✎</i> 글과 홍보</button>
+            <button type="button" class="plate pitch" data-lane="pitch" aria-pressed="false"><i aria-hidden="true">✉</i> 제안과 출강</button>
+            <button type="button" class="plate studio" id="studio-tab" data-lane="studio" aria-pressed="false" hidden><i aria-hidden="true">▤</i> 투자와 확장</button>
+            <button type="button" class="plate monthly" id="monthly-tab" data-lane="monthly" aria-pressed="false" hidden><i aria-hidden="true">▥</i> 이번 달 기획</button>
+            <button type="button" class="plate lifestyle" id="lifestyle-tab" data-lane="lifestyle" aria-pressed="false" hidden><i aria-hidden="true">◇</i> 생활과 꾸미기</button>
+          </nav>
+        </div>
+        <div class="room-footer"><span id="room-goal" data-ga-goal>내 분야에서 첫 강의 주제를 정한다</span><span id="room-note"></span></div>
+        <section class="calendar" id="calendar" aria-labelledby="calendar-title" hidden>
+          <div class="calendar-heading"><h2 id="calendar-title"></h2><button type="button" id="growth-tab" data-lane="growth" aria-pressed="false" hidden>성장 경로</button></div><p id="market-note"></p><ol id="weeks"></ol>
+        </section>
+      </section>
+
+      <section class="paper" id="paper" aria-labelledby="panel-title">
+        <div class="clip" aria-hidden="true"></div>
+        <p id="panel-kicker" class="kicker">강사 프로필</p>
+        <h2 id="panel-title">무엇을 가르칠까요?</h2>
+        <div id="resume-area" class="resume-area" hidden>
+          <p id="resume-detail"></p><button id="resume" class="primary" type="button">이어하기 →</button>
+        </div>
+        <form id="profile">
+          <div class="fields">
+            <label>이름 <input id="name" maxlength="16" placeholder="한서윤" autocomplete="off"></label>
+            <fieldset class="characters" aria-label="주인공 선택">
+              <label><input type="radio" name="character" value="woman" checked> 여</label>
+              <label><input type="radio" name="character" value="man"> 남</label>
+            </fieldset>
+            <label class="wide profile-type">분야 유형
+              <select id="field"><option value="communication">소통·리더십</option><option value="tools">직무·도구</option><option value="culture">취미·교양</option></select>
+            </label>
+            <label class="wide profile-type">출발 경력
+              <select id="experience"><option value="new">강의는 처음</option><option value="experienced">관련 실무 경력 있음</option></select>
+            </label>
+            <label class="wide">강의 주제 <input id="topic" maxlength="32" required value="직장인 대화법"></label>
+            <label class="wide">누구에게 <input id="audience" maxlength="24" required value="신입사원"></label>
+            <label class="wide">강의 뒤 할 수 있는 일 <input id="outcome" maxlength="55" required value="핵심부터 1분 안에 보고한다"></label>
+          </div>
+          <button class="primary" id="start" data-ga-action="start" type="submit">강사로 시작하기 <span aria-hidden="true">→</span></button>
+        </form>
+        <div id="round" hidden>
+          <p id="panel-text" class="panel-text"></p>
+          <div id="monthly-brief" hidden></div>
+          <div id="accounts" hidden></div>
+          <div id="action-list" class="actions"></div>
+          <div id="ending" hidden></div>
+        </div>
+        <p id="feedback" class="feedback" role="status" hidden></p>
+      </section>
+    </div>
+
+    <footer class="footer" id="game-footer" hidden>
+      <div class="trail" aria-label="강사 활동 단계"><span class="active">강의 준비</span><span>기관 제안</span><span>첫 기업강의</span><span id="follow-trail" hidden>다음 출강</span></div>
+      <div class="footer-actions"><button id="save" type="button">저장</button><button id="advance" type="button" aria-describedby="fees">이번 주 마감 <span aria-hidden="true">→</span></button></div>
+      <p id="fees">주간 생활비 8만 원 · 10주 안에 첫 기업강의</p>
+    </footer>
+    <p id="save-status" role="status" hidden></p>
+    <details id="portfolio" hidden><summary>지금까지 만든 자료와 이력</summary><ul id="assets"></ul></details>
+    <details id="contacts" hidden><summary>담당자 관계</summary><p id="contact-list"></p></details>
+  </main>
+  <dialog id="composer" aria-labelledby="draft-title">
+    <form id="compose-form">
+      <p class="kicker" id="draft-kicker"></p>
+      <h2 id="draft-title"></h2>
+      <p id="draft-brief" class="panel-text"></p>
+      <div id="draft-options"></div>
+      <p id="draft-preview" aria-label="보낼 문안 미리보기"></p>
+      <div class="compose-buttons">
+        <button id="draft-cancel" type="button">뒤로</button>
+        <button id="draft-send" class="primary" type="submit" disabled>보내기</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="interaction-dialog" id="negotiation" aria-labelledby="negotiation-title">
+    <form id="negotiate-form">
+      <p class="kicker">기업 의뢰 · 조건 조율</p>
+      <h2 id="negotiation-title">희망 강사료 제안</h2>
+      <p id="negotiation-context" class="panel-text"></p>
+      <label for="desired-fee">건당 희망 금액 (만원)</label>
+      <input id="desired-fee" name="desired-fee" type="number" min="1" max="1000" step="1" required>
+      <div class="compose-buttons"><button type="button" id="negotiate-cancel">뒤로</button><button type="submit" class="primary">조건 보내기 · 2시간</button></div>
+    </form>
+  </dialog>
+  <dialog class="interaction-dialog" id="lesson-plan" aria-labelledby="lesson-plan-title">
+    <form id="lesson-plan-form">
+      <p class="kicker">기업교육 · 출강 준비</p>
+      <h2 id="lesson-plan-title">강의 순서와 실습 구성</h2>
+      <p id="lesson-request" class="panel-text"></p>
+      <div id="lesson-blocks" class="lesson-blocks"></div>
+      <p id="lesson-timing" class="incident-clock" role="status"></p>
+      <label for="lesson-method">실습 방식</label><select id="lesson-method" required></select>
+      <label for="lesson-task">수강생이 할 일</label><input id="lesson-task" type="text" maxlength="200" required>
+      <label for="lesson-output">수강생이 제출할 결과물</label><input id="lesson-output" type="text" maxlength="200" required>
+      <div class="compose-buttons"><button id="lesson-plan-close" type="button">닫기</button><button id="lesson-plan-save" class="primary" type="submit">강의안 저장</button></div>
+    </form>
+  </dialog>
+  <dialog class="interaction-dialog" id="coach-dialog" aria-labelledby="coach-title">
+    <form id="coach-form">
+      <p class="kicker">강사 응대 연습</p>
+      <h2 id="coach-title">직접 답해 보기</h2>
+      <p id="coach-context" class="panel-text"></p>
+      <div id="dialogue-log" class="dialogue-log" hidden></div>
+      <label id="coach-prompt" for="coach-answer">어떻게 말씀하시겠어요?</label>
+      <textarea id="coach-answer" name="coach-answer" rows="4" maxlength="500" required></textarea>
+      <p id="coach-status" class="coach-status" role="status"></p>
+      <dl id="coach-result" class="coach-result" hidden></dl>
+      <div class="compose-buttons dialogue-buttons"><button type="button" id="coach-close">돌아가기</button><button id="coach-only" type="button">코치 의견만 받기</button><button id="coach-submit" type="submit" class="primary">상대에게 답하기</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
